@@ -486,6 +486,13 @@ namespace OSCR
       __printHeader_afterPrint();
     }
 
+    void _notificationFormat() {}
+
+    void _notification(void)
+    {
+      waitButton();
+    }
+
     void _errorFormat() {}
 
     void _error(void)

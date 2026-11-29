@@ -25,7 +25,6 @@ namespace OSCR::Cores::MegaDrive
   using OSCR::Cores::Flash::flashid;
   using OSCR::Cores::Flash::flashSize;
   using OSCR::Cores::Flash::blank;
-  using OSCR::Storage::Endian;
 
   //***********************************************
   // EEPROM SAVE TYPES

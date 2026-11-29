@@ -746,6 +746,13 @@ namespace OSCR
       OSCR::UI::setCursorY<0>(OSCR::UI::display.ty + 8);
     }
 
+    void _notificationFormat() {}
+
+    void _notification(void)
+    {
+      waitButton();
+    }
+
     void _errorFormat() {}
 
     void _error(void)

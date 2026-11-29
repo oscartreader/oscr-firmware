@@ -20,8 +20,6 @@ namespace OSCR::Strings::CPS3
 
 namespace OSCR::Cores::CPS3
 {
-  using OSCR::Storage::Endian;
-
   using OSCR::Cores::Flash::FlashType;
   using OSCR::Cores::Flash::menuOptionsFlash;
   using OSCR::Cores::Flash::kMenuOptionFlashMax;

@@ -544,6 +544,17 @@ namespace OSCR
       Serial::ANSI::boldUpperLine(title);
     }
 
+    void _notificationFormat()
+    {
+      Serial::ANSI::setForeground(Foreground::Yellow);
+      Serial::ANSI::setBackground(Background::Default);
+    }
+
+    void _notification(void)
+    {
+      waitButton();
+    }
+
     void _errorFormat()
     {
       Serial::ANSI::setForeground(Foreground::Red);

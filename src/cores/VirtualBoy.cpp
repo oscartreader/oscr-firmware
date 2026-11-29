@@ -58,8 +58,6 @@ namespace OSCR::Cores::VirtualBoy
   // NOT CONNECTED:
   // CLK(PH1) - N/C
 
-  using OSCR::Storage::Endian;
-
   //******************************************
   //  MENU
   //******************************************

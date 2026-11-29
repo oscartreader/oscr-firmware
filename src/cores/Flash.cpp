@@ -6,7 +6,7 @@
 #include "syslibinc.h"
 #include "config.h"
 
-#if defined(ENABLE_FLASH8) || defined(ENABLE_FLASH16) || defined(NEEDS_FLASH8) || defined(NEEDS_FLASH16)
+#if HAS_FLASH8 || HAS_FLASH16
 # include "cores/include.h"
 #endif
 
@@ -43,9 +43,7 @@ namespace OSCR::Cores::Flash
   uint32_t flashSize;
   uint32_t blank;
 
-  using OSCR::Storage::Endian;
-
-#if defined(ENABLE_FLASH8) || defined(ENABLE_FLASH16) || defined(NEEDS_FLASH8) || defined(NEEDS_FLASH16)
+#if HAS_FLASH8 || HAS_FLASH16
   using OSCR::Databases::Flash::flashDetail;
   using OSCR::Databases::Flash::flashRecord;
 
@@ -122,7 +120,7 @@ namespace OSCR::Cores::Flash
 
 #endif /* ENABLE_FLASH8 || ENABLE_FLASH16 */
 
-#if defined(ENABLE_FLASH8) || defined(NEEDS_FLASH8)
+#if HAS_FLASH8
   uint32_t flashBanks;
   bool flashX16Mode;
   bool flashSwitchLastBits;
@@ -619,7 +617,7 @@ namespace OSCR::Cores::Flash
     OSCR::UI::waitButton();
   }
 
-# if defined(ENABLE_FLASH16) || defined(NEEDS_FLASH16)
+# if HAS_FLASH16
   void id16()
   {
     printHeader();
@@ -638,7 +636,7 @@ namespace OSCR::Cores::Flash
     OSCR::UI::printValue(OSCR::Strings::Common::Name, flashDetail->name);
     OSCR::UI::waitButton();
   }
-# endif
+# endif /* HAS_FLASH16 */
 
   /******************************************
      Setup
@@ -696,7 +694,7 @@ namespace OSCR::Cores::Flash
     PORTC = 0x00;
   }
 
-# if defined(ENABLE_FLASH16) || defined(NEEDS_FLASH16)
+# if HAS_FLASH16
   void setup16()
   {
     // Set Address Pins to Output
@@ -753,7 +751,7 @@ namespace OSCR::Cores::Flash
     // 27C322 is a 4MB eprom
     flashSize = 4194304;
   }
-# endif
+# endif /* HAS_FLASH16 */
 
   /******************************************
      I/O Functions
@@ -3001,6 +2999,6 @@ namespace OSCR::Cores::Flash
     delay(100);
   }
 
-#endif /* ENABLE_FLASH8 */
+#endif /* HAS_FLASH8 */
 
 } /* namespace OSCR::Cores::Flash */

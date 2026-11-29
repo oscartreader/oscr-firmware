@@ -102,7 +102,7 @@ namespace OSCR
     PYUUTA,
     TRS80,
     VSMILE,
-    FLASH8,
+    FLASH,
     CPS3,
     SELFTEST,
   };

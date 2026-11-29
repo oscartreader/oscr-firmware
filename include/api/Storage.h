@@ -41,14 +41,6 @@ namespace OSCR
       Summed,
     };
 
-    enum class Endian : bool
-    {
-      MSBFirst = false,
-      LSBFirst = true,
-      BigEndian = MSBFirst,
-      LittleEndian = LSBFirst,
-    };
-
     extern SdFs sd;
 
     extern void setup();

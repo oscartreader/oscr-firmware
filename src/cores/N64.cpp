@@ -24,8 +24,6 @@ namespace OSCR::Cores::N64
   /******************************************
      Variables
   *****************************************/
-  using OSCR::Storage::Endian;
-
   using OSCR::Databases::Extended::romDetail;
   using OSCR::Databases::Extended::romRecord;
 

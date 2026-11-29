@@ -131,6 +131,15 @@
 /****/
 
 /**
+ * FLASH needs FLASH8
+ */
+# if defined(ENABLE_FLASH)
+#   if !defined(NEEDS_FLASH8)
+#     define NEEDS_FLASH8
+#   endif
+#endif
+
+/**
  * CPS3 needs FLASH8/FLASH16
  */
 # if defined(ENABLE_CPS3)
@@ -148,7 +157,7 @@
  * SFM, SV, ST, and GPC need SNES
  */
 # if defined(ENABLE_SFM) || defined(ENABLE_SATELLAVIEW) || defined(ENABLE_ST) || defined(ENABLE_GPC)
-#   if !defined(NEEDS_FLASH8)
+#   if !defined(NEEDS_SNES)
 #     define NEEDS_SNES
 #   endif
 # endif
@@ -156,9 +165,20 @@
 /****/
 
 /**
- * SNES + FLASH also needs FLASH8
+ * SUPERACAN needs MD
  */
-# if defined(ENABLE_SNES) && defined(ENABLE_FLASH)
+# if defined(ENABLE_SUPERACAN)
+#   if !defined(NEEDS_MD)
+#     define NEEDS_MD
+#   endif
+# endif
+
+/****/
+
+/**
+ * SNES needs FLASH8
+ */
+# if defined(ENABLE_SNES)
 #   if !defined(NEEDS_FLASH8)
 #     define NEEDS_FLASH8
 #   endif

@@ -22,6 +22,8 @@
  */
 namespace OSCR
 {
+  inline constexpr Endian const hostEndian = Endian::HostNative;
+
   inline constexpr HW const kHardwareVersion = OSCR_HARDWARE_VERSION;
 
   inline constexpr OutputInterfaceID const kHardwareOutput =

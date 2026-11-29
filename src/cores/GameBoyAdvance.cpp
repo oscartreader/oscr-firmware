@@ -11,7 +11,6 @@
 
 namespace OSCR::Cores::GameBoyAdvance
 {
-  using OSCR::Storage::Endian;
   using OSCR::Cores::Flash::flashid;
 
   /******************************************

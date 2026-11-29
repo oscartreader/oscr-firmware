@@ -7,6 +7,7 @@
 # if HAS_NES
 #   include "syslibinc.h"
 #   include "common/Types.h"
+#   include "common/crc32.h"
 
 #   define nesCRDB            ((OSCR::Databases::NES *)cartCRDB)
 

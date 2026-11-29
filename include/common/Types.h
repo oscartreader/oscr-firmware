@@ -11,6 +11,21 @@ namespace OSCR
 {
   typedef void (*ConfigCallback)();
 
+  enum class Endian : bool
+  {
+    MSBFirst = false,
+    LSBFirst = true,
+    BigEndian = MSBFirst,
+    LittleEndian = LSBFirst,
+# if !defined(__BYTE_ORDER__)
+#   error "Unknown endianness, please specify manually."
+# elif (__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+    HostNative = LSBFirst,
+# elif (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
+    HostNative = MSBFirst,
+# endif
+  };
+
   enum class HW : uint8_t
   {
     Custom,

@@ -61,8 +61,6 @@ namespace OSCR::Cores::Intellivision
   // DATA WRITE STROBE (DWS):    1/0/1
   // INTERRUPT ACK (INTAK):      1/1/1
 
-  using OSCR::Storage::Endian;
-
   using OSCR::Databases::Standard::crdbRecord;
   using OSCR::Databases::Standard::crdb;
   using OSCR::Databases::Standard::romDetail;

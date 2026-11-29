@@ -68,8 +68,6 @@ namespace OSCR::Cores::CasioLoopy
   // By @partlyhuman
   // Special thanks to @kasamikona
 
-  using OSCR::Storage::Endian;
-
   // SH-1 memory map locations, ROM starts here
   constexpr uint32_t const LOOPY_MAP_ROM_ZERO = 0x0E000000;
   constexpr uint32_t const LOOPY_MAP_SRAM_ZERO = 0x02000000;

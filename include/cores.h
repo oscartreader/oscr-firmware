@@ -50,6 +50,7 @@
 # include "cores/SFM.h"
 # include "cores/SMS.h"
 # include "cores/SNES.h"
+# include "cores/ST.h"
 # include "cores/SuperAcan.h"
 # include "cores/Supervision.h"
 # include "cores/TI99.h"

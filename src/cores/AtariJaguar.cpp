@@ -23,7 +23,6 @@ namespace OSCR::Cores::AtariJaguar
   //                       PORTG: RCLK (PG5)
   // EEPROM PINS - EEPDO (PA5), EEPSK (PA6), EEPCS (PA7), [EEPDI = DATA D0 (PF0)]
   // CONTROL PINS - PORTH: OEH (PH3), OEL (PH4), CE (PH5), WE (PH6)
-  using OSCR::Storage::Endian;
 
   using OSCR::Databases::Standard::romDetail;
   using OSCR::Databases::Standard::romRecord;

@@ -78,7 +78,9 @@ namespace OSCR::Cores::SNES
 
   enum class MenuOption : uint8_t
   {
+# if defined(ENABLE_SNES)
     Cart,
+# endif
 # if defined(ENABLE_SFM)
     SFM,
 # endif /* ENABLE_SFM */
@@ -101,7 +103,9 @@ namespace OSCR::Cores::SNES
   };
 
   constexpr char const * const PROGMEM menuOptions[] = {
+# if defined(ENABLE_SNES)
     menuOption01,
+# endif
 # if defined(ENABLE_SFM)
     menuOption02,
 # endif /* ENABLE_SFM */
@@ -372,15 +376,27 @@ namespace OSCR::Cores::SNES
     {
       if __if_constexpr (kMenuOptionCount == 2)
       {
+# if defined(ENABLE_SFM)
+        OSCR::Cores::SFM::menu();
+# elif defined(ENABLE_SATELLAVIEW)
+        OSCR::Cores::Satellaview::menu();
+# elif defined(ENABLE_ST)
+        OSCR::Cores::ST::menu();
+# elif defined(ENABLE_GPC)
+        OSCR::Cores::GPC::menu();
+# else
         snesMenu();
+# endif /* ENABLE_GPC */
         return;
       }
 
       switch (static_cast<MenuOption>(OSCR::UI::menu(FS(OSCR::Strings::MenuOptions::SetCartType), menuOptions, kMenuOptionCount)))
       {
+# if defined(ENABLE_SNES)
       case MenuOption::Cart:
         snesMenu();
         continue;
+# endif
 
 # if defined(ENABLE_SFM)
       case MenuOption::SFM:
