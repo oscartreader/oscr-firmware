@@ -509,6 +509,7 @@ namespace OSCR
       extern char const PROGMEM TomyPyuuta[];
       extern char const PROGMEM TRS80[];
       extern char const PROGMEM VSmile[];
+      extern char const PROGMEM GameCom[];
       extern char const PROGMEM CPS3[];
       extern char const PROGMEM Flash[];
     }
@@ -565,6 +566,7 @@ namespace OSCR
       extern char const PROGMEM TomyPyuuta[];
       extern char const PROGMEM TRS80[];
       extern char const PROGMEM VSmile[];
+      extern char const PROGMEM GameCom[];
       extern char const PROGMEM Flashrom[];
       extern char const PROGMEM CPS3[];
       extern char const PROGMEM SelfTest[];

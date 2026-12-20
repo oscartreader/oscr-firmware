@@ -974,6 +974,11 @@
       "define": "ENABLE_VSMILE",
       "crdb": ["vsmile"]
     },
+    "gamecom": {
+      "name": "Tiger game.com",
+      "define": "ENABLE_GAMECOM",
+      "crdb": []
+    },
     "wonderswan": {
       "name": "WonderSwan, Benesse Pocket Challenge v2",
       "define": "ENABLE_WS",

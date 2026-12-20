@@ -344,6 +344,14 @@ namespace OSCR::Menus
     },
 # endif
 
+# if defined(ENABLE_GAMECOM)
+    {
+      .id = CoreID::GAMECOM,
+      .title = OSCR::Strings::Cores::GameCom,
+      .menu = &OSCR::Cores::GameCom::menu,
+    },
+# endif
+
 # if defined(ENABLE_FLASH8)
     {
       .id = CoreID::FLASH8,
