@@ -102,6 +102,7 @@ namespace OSCR
     PYUUTA,
     TRS80,
     VSMILE,
+    GAMECOM,
     FLASH,
     CPS3,
     SELFTEST,

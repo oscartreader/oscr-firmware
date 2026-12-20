@@ -84,6 +84,8 @@ namespace OSCR::Strings::FileType
   constexpr char const PROGMEM VSmile[]             = "vsmile";
   constexpr char const PROGMEM WonderSwan[]         = "ws";
 
+  constexpr char const PROGMEM GameCom[]            = "gcom";
+
   constexpr char const PROGMEM Flash[]              = "flash";
 
 } /* namespace OSCR::Strings::FileType */

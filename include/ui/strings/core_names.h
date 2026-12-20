@@ -147,6 +147,8 @@ namespace OSCR::Strings::Cores
   constexpr char const PROGMEM VSmile[]             = "Vtech V.Smile";
 # endif
 
+  constexpr char const PROGMEM GameCom[]            = "Tiger game.com";
+
   constexpr char const PROGMEM Flashrom[]           = "Flashrom Programmer";
 
   constexpr char const PROGMEM CPS3[]               = "CP System III";

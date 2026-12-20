@@ -30,6 +30,7 @@
 # include "cores/GameBoyAdvance.h"
 # include "cores/GameBoyMem.h"
 # include "cores/GameBoySmart.h"
+# include "cores/GameCom.h"
 # include "cores/GPC.h"
 # include "cores/Intellivision.h"
 # include "cores/Leapster.h"

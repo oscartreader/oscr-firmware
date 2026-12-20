@@ -498,6 +498,12 @@
 #   define HAS_VSMILE 0
 # endif /* ENABLE_VSMILE || NEEDS_VSMILE */
 
+# if defined(ENABLE_GAMECOM) || defined(NEEDS_GAMECOM)
+#   define HAS_GAMECOM 1
+# else
+#   define HAS_GAMECOM 0
+# endif /* ENABLE_GAMECOM || NEEDS_GAMECOM */
+
 # if defined(ENABLE_CPS3) || defined(NEEDS_CPS3)
 #   define HAS_CPS3 1
 # else
