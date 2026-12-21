@@ -499,6 +499,26 @@
           }
         }
       },
+      "voltage.monitor": {
+        "name": "Voltage Monitoring Method",
+        "define": "OPTION_VOLTAGE_MONITOR_METHOD",
+        "requires": [{ "vselect": true }],
+        "type": "enum",
+        "enum": {
+          "none": {
+            "name": "None",
+            "value": "VLTMON_NONE"
+          },
+          "embedded": {
+            "name": "Voltage Monitors",
+            "value": "VLTMON_ASIC"
+          },
+          "vselect": {
+            "name": "VSELECT Status Pin",
+            "value": "VLTMON_TPSSTAT"
+          }
+        }
+      },
       "powersaving.methods": {
         "name": "Powersaving Methods",
         "define": "OPTION_POWERSAVING_METHOD",

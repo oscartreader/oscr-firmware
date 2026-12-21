@@ -180,11 +180,11 @@ namespace OSCR
 # if defined(ENABLE_ONBOARD_ATMEGA)
     Voltage getVoltage()
     {
-#   if !defined(OPTION_VOLTAGE_MONITOR_METHOD) || OPTION_VOLTAGE_MONITOR_METHOD == 0
+#   if !defined(OPTION_VOLTAGE_MONITOR_METHOD) || OPTION_VOLTAGE_MONITOR_METHOD == VLTMON_NONE
       return currentVoltage;
-#   elif OPTION_VOLTAGE_MONITOR_METHOD == 1
+#   elif OPTION_VOLTAGE_MONITOR_METHOD == VLTMON_ASIC
       return ((PINJ & (1 << 4)) ? Voltage::k5V : Voltage::k3V3);
-#   elif OPTION_VOLTAGE_MONITOR_METHOD == 2
+#   elif OPTION_VOLTAGE_MONITOR_METHOD == VLTMON_TPSSTAT
       return ((PINE & (1 << 6)) ? Voltage::k5V : Voltage::k3V3);
 #   endif
     }
@@ -208,7 +208,7 @@ namespace OSCR
 #     if ((OPTION_VOLTAGE_MONITOR_METHOD) & VLTMON_ASIC)
               (((PINJ & (1 << 4)) ? Voltage::k5V : Voltage::k3V3) == currentVoltage)
 #     endif
-#     if ((OPTION_VOLTAGE_MONITOR_METHOD) & (VLTMON_ASIC|VLTMON_TPSSTAT))
+#     if ((OPTION_VOLTAGE_MONITOR_METHOD) == (VLTMON_ASIC|VLTMON_TPSSTAT))
               &&
 #     endif
 #     if ((OPTION_VOLTAGE_MONITOR_METHOD) & VLTMON_TPSSTAT)
@@ -439,7 +439,7 @@ namespace OSCR
       switch(newVoltage)
       {
       case Voltage::k5V: // 5V
-        if (getVoltageSelect() == Voltage::k5V) return ModuleResult::Success; // Just return if already as requested
+        if (currentVoltage == Voltage::k5V) return ModuleResult::Success; // Just return if already as requested
 
         // Ignore voltage change requests when voltage is locked
         if (voltageLocked && (currentVoltage != Voltage::k5V))
@@ -467,7 +467,7 @@ namespace OSCR
         return checkVoltage(Voltage::k5V) ? ModuleResult::Success : ModuleResult::Error;
 
       case Voltage::k3V3: // 3V3
-        if (getVoltageSelect() == Voltage::k3V3) return ModuleResult::Success; // Just return if already as requested
+        if (currentVoltage == Voltage::k3V3) return ModuleResult::Success; // Just return if already as requested
 
         // Ignore voltage change requests when voltage is locked
         if (voltageLocked && (currentVoltage != Voltage::k3V3))

@@ -187,7 +187,7 @@ namespace OSCR
         if (command[0] == 'S')
         {
           OSCR::Serial::printLine(F("Setting Time..."));
-          OSCR::Time::rtc.adjust(DateTime(command + 8));
+          OSCR::Time::setDateTime(DateTime(atol(command + 8)));
         }
 
         OSCR::Serial::print(F("Current Time: "));

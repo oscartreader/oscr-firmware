@@ -46,6 +46,30 @@ namespace OSCR::Menus
       .title = OSCR::Strings::Cores::SNES,
       .menu = &OSCR::Cores::SNES::menu,
     },
+# elif defined(ENABLE_SFM)
+    {
+      .id = CoreID::SNES,
+      .title = OSCR::Strings::Cores::SFM,
+      .menu = &OSCR::Cores::SFM::menu,
+    },
+# elif defined(ENABLE_SATELLAVIEW)
+    {
+      .id = CoreID::SNES,
+      .title = OSCR::Strings::Cores::Satellaview,
+      .menu = &OSCR::Cores::Satellaview::menu,
+    },
+# elif defined(ENABLE_ST)
+    {
+      .id = CoreID::SNES,
+      .title = OSCR::Strings::Cores::ST,
+      .menu = &OSCR::Cores::ST::menu,
+    },
+# elif defined(ENABLE_GPC)
+    {
+      .id = CoreID::SNES,
+      .title = OSCR::Strings::Cores::GPC,
+      .menu = &OSCR::Cores::GPC::menu,
+    },
 # endif
 
 # if defined(ENABLE_N64)
@@ -352,9 +376,9 @@ namespace OSCR::Menus
     },
 # endif
 
-# if defined(ENABLE_FLASH8)
+# if defined(ENABLE_FLASH)
     {
-      .id = CoreID::FLASH8,
+      .id = CoreID::FLASH,
       .title = OSCR::Strings::Cores::Flashrom,
       .menu = &OSCR::Cores::Flash::menu,
     },

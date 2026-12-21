@@ -11,7 +11,7 @@ VERBOSE = int(ARGUMENTS.get("PIOVERBOSE", 0))
 
 try:
     Import("env") # pyright: ignore[reportUndefinedVariable]
-    envs.append(env); # pyright: ignore[reportUndefinedVariable]
+    envs.append(env) # pyright: ignore[reportUndefinedVariable]
 except (NameError, KeyError, UserError):
     env = None
 
@@ -154,9 +154,9 @@ for _env in envs:
 
 if VERBOSE:
     click.echo("")
-    click.echo("+ C flags: " + env['CFLAGS'])
-    click.echo("+ CXX flags: " + env['CXXFLAGS'])
-    click.echo("+ Linker flags: " + env['LINKFLAGS'])
+    click.echo("+ C flags: " + ' '.join(env['CFLAGS']))
+    click.echo("+ CXX flags: " + ' '.join(env['CXXFLAGS']))
+    click.echo("+ Linker flags: " + ' '.join(env['LINKFLAGS']))
     click.echo("")
     click.echo("+ Uploader flags: " + ' '.join(env['UPLOADERFLAGS']))
     click.echo("+ Fuse uploader flags: " + ' '.join(env['FUSESUPLOADERFLAGS'] if 'FUSESUPLOADERFLAGS' in env else []))
